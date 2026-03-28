@@ -1,0 +1,72 @@
+{
+  "personal": {
+    "name": "Your Name",
+    "age": 25,
+    "location_current": "Your City, Country"
+  },
+  "education": [
+    {
+      "degree": "MSc",
+      "field": "Your Field",
+      "institution": "Your University",
+      "status": "in_progress"
+    }
+  ],
+  "skills": {
+    "domains": [
+      "your",
+      "skill",
+      "domains"
+    ]
+  },
+  "opportunity_preferences": {
+    "geo_thresholds": {
+      "GR": 0.0,
+      "TR": 0.0,
+      "EU": 0.6,
+      "REMOTE": 0.75
+    },
+    "categories_priority": {
+      "grant": "high",
+      "fellowship": "high",
+      "mobility": "high",
+      "startup_program": "high",
+      "benefit": "medium",
+      "job": "medium",
+      "internship": "medium",
+      "learning": "low"
+    },
+    "keywords_high": [
+      "your",
+      "domain",
+      "keywords"
+    ],
+    "keywords_medium": [
+      "broader",
+      "keywords"
+    ],
+    "keywords_exclude": [
+      "irrelevant",
+      "keywords"
+    ],
+    "feedback_weights": {
+      "grant": 1.0,
+      "fellowship": 1.0,
+      "mobility": 1.0,
+      "startup_program": 1.0,
+      "benefit": 1.0,
+      "job": 1.0,
+      "internship": 1.0,
+      "learning": 1.0
+    }
+  },
+  "constraints": {
+    "remote_ok": true,
+    "part_time_ok": true,
+    "notes": "Add any personal constraints here"
+  },
+  "_meta": {
+    "version": 1,
+    "last_updated": "2026-01-01"
+  }
+}

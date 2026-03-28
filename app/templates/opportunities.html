@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% set active_page = "opportunities" %}
+{% block title %}Opportunities — Life Admin{% endblock %}
+{% block page_title %}&#127919; Opportunities ({{ total }}){% endblock %}
+{% block content %}
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center">
+  <form method="get" style="display:contents">
+    <select name="status" onchange="this.form.submit()" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:7px 11px;border-radius:8px;font-size:0.82rem;cursor:pointer">
+      <option value="new" {% if filters.status=="new" %}selected{% endif %}>New</option>
+      <option value="watching" {% if filters.status=="watching" %}selected{% endif %}>Watching</option>
+      <option value="action_needed" {% if filters.status=="action_needed" %}selected{% endif %}>Action Needed</option>
+      <option value="applied" {% if filters.status=="applied" %}selected{% endif %}>Applied</option>
+      <option value="ignored" {% if filters.status=="ignored" %}selected{% endif %}>Ignored</option>
+      <option value="all" {% if filters.status=="all" %}selected{% endif %}>All</option>
+    </select>
+    <select name="category" onchange="this.form.submit()" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:7px 11px;border-radius:8px;font-size:0.82rem;cursor:pointer">
+      <option value="all" {% if filters.category=="all" %}selected{% endif %}>All categories</option>
+      <optgroup label="&#128188; Professional">
+        <option value="job" {% if filters.category=="job" %}selected{% endif %}>Jobs</option>
+        <option value="internship" {% if filters.category=="internship" %}selected{% endif %}>Internships</option>
+        <option value="fellowship" {% if filters.category=="fellowship" %}selected{% endif %}>Fellowships</option>
+      </optgroup>
+      <optgroup label="&#127468;&#127479; Programs Greece">
+        <option value="grant" {% if filters.category=="grant" %}selected{% endif %}>Grants</option>
+        <option value="benefit" {% if filters.category=="benefit" %}selected{% endif %}>Benefits</option>
+        <option value="startup_program" {% if filters.category=="startup_program" %}selected{% endif %}>Startups</option>
+      </optgroup>
+      <optgroup label="&#127466;&#127482; Programs EU">
+        <option value="mobility" {% if filters.category=="mobility" %}selected{% endif %}>Mobility / Erasmus</option>
+        <option value="learning" {% if filters.category=="learning" %}selected{% endif %}>Learning</option>
+      </optgroup>
+    </select>
+    <select name="geography" onchange="this.form.submit()" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:7px 11px;border-radius:8px;font-size:0.82rem;cursor:pointer">
+      <option value="all" {% if filters.geography=="all" %}selected{% endif %}>All regions</option>
+      <option value="GR" {% if filters.geography=="GR" %}selected{% endif %}>&#127468;&#127479; Greece</option>
+      <option value="TR" {% if filters.geography=="TR" %}selected{% endif %}>&#127481;&#127479; Turkey</option>
+      <option value="EU" {% if filters.geography=="EU" %}selected{% endif %}>&#127466;&#127482; EU</option>
+      <option value="REMOTE" {% if filters.geography=="REMOTE" %}selected{% endif %}>&#127760; Remote</option>
+    </select>
+  </form>
+  <input id="searchInput" placeholder="&#128269; Search..." oninput="filterLocal(this.value)"
+    style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:7px 11px;border-radius:8px;font-size:0.82rem;width:200px;margin-left:auto">
+  <span style="color:var(--muted);font-size:0.74rem">{{ total }} results</span>
+</div>
+{% if opps %}
+<div id="oppGrid" style="display:flex;flex-direction:column;gap:9px">
+{% for opp in opps %}
+<div class="opp-card HIGH" id="opp-{{ opp.id }}" data-title="{{ opp.title|lower }}" data-source="{{ opp.source|lower }}">
+  <div style="display:flex;gap:12px;align-items:flex-start">
+    <div style="flex:1;min-width:0">
+      <div class="opp-title" style="margin-bottom:6px"><a href="{{ opp.source_url }}" target="_blank">{{ opp.title }}</a></div>
+      {% if opp.description %}<p style="font-size:0.77rem;color:var(--muted);line-height:1.5;margin-bottom:6px">{{ opp.description[:200] }}{% if opp.description|length > 200 %}...{% endif %}</p>{% endif %}
+      <div class="opp-meta">
+        <span class="tag cat-{{ opp.category }}">{{ opp.category }}</span>
+        <span class="tag geo-{{ opp.geography|lower }}">{{ opp.geography }}</span>
+        {% if opp.deadline %}<span class="opp-deadline">&#9201; {{ opp.deadline }}</span>{% endif %}
+        <span class="opp-source">{{ opp.source }}</span>
+        {% if opp.matched_keywords %}{% for kw in opp.matched_keywords.split(",")[:3] %}<span class="tag">{{ kw }}</span>{% endfor %}{% endif %}
+        {% if opp.profile_match %}<span style="font-size:0.64rem;color:var(--accent);margin-left:auto">{{ "%.0f"|format(opp.profile_match*100) }}% match</span>{% endif %}
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:5px;flex-shrink:0">
+      <button class="btn btn-primary btn-sm" onclick="feedback('{{ opp.id }}','watching','',this)">&#128065; Watch</button>
+      <button class="btn btn-ghost btn-sm" onclick="feedback('{{ opp.id }}','relevant','',this)">&#9889; Act Now</button>
+      <button class="btn btn-ghost btn-sm" onclick="feedback('{{ opp.id }}','not_relevant','not_now',this)">&#10005; Skip</button>
+    </div>
+  </div>
+</div>
+{% endfor %}
+</div>
+{% else %}
+<div class="empty"><div class="icon">&#128269;</div><p>No opportunities found.</p><p style="font-size:0.76rem;margin-top:8px">Try a different filter.</p></div>
+{% endif %}
+{% endblock %}
+{% block extra_js %}
+<script>
+function filterLocal(q){q=q.toLowerCase();document.querySelectorAll("#oppGrid .opp-card").forEach(c=>{c.style.display=(!q||c.dataset.title.includes(q)||c.dataset.source.includes(q)||c.textContent.toLowerCase().includes(q))?"":"none";});}
+</script>
+{% endblock %}

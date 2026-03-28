@@ -1,0 +1,323 @@
+{% extends "base.html" %}
+{% set active_page = "home" %}
+{% block title %}Home — Life Admin{% endblock %}
+{% block page_title %}{{ greeting }}, {{ profile.personal.name.split()[0] }} {{ greeting_icon }}{% endblock %}
+
+{% block content %}
+
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span id="clockIcon" style="font-size:1.2rem">&#128336;</span>
+    <span id="liveClock" style="font-size:1.1rem;font-weight:700;color:var(--text)">{{ time_str }}</span>
+    <span style="color:var(--muted);font-size:0.77rem">{{ today }}</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    {% if streak > 0 %}
+    <div style="display:flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 12px">
+      <span>&#128293;</span>
+      <span style="font-size:0.82rem;font-weight:700;color:var(--warn)">{{ streak }} day streak</span>
+    </div>
+    {% endif %}
+    {% if stats.action_needed > 0 %}
+    <a href="/opportunities/?status=action_needed" style="text-decoration:none;display:flex;align-items:center;gap:5px;background:#200a0a;border:1px solid var(--danger);border-radius:20px;padding:4px 12px">
+      <span style="font-size:0.82rem;font-weight:700;color:var(--danger)">&#9889; {{ stats.action_needed }} action needed</span>
+    </a>
+    {% endif %}
+    {% if urgent_deadlines > 0 %}
+    <div style="display:flex;align-items:center;gap:5px;background:#1a1200;border:1px solid var(--warn);border-radius:20px;padding:4px 12px">
+      <span style="font-size:0.82rem;font-weight:700;color:var(--warn)">&#9201; {{ urgent_deadlines }} deadline this week</span>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div style="background:linear-gradient(135deg,#1a1d35,#1d1a35);border:1px solid #3d3480;border-radius:var(--radius);padding:16px 22px;margin-bottom:20px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent)"></div>
+  <p style="font-size:0.91rem;color:var(--text);line-height:1.6;font-style:italic;margin-bottom:5px">"{{ quote.text }}"</p>
+  {% if quote.author %}<p style="font-size:0.73rem;color:var(--muted)">&#8212; {{ quote.author }}</p>{% endif %}
+</div>
+
+<div class="grid-4" style="margin-bottom:22px">
+  {% for key, domain in domains.items() %}
+  <a href="{{ domain.link }}" style="text-decoration:none">
+    <div style="background:var(--surface);border:1px solid var(--border);border-top:2px solid {{ domain.color }};border-radius:var(--radius);padding:14px 16px;transition:all 0.15s"
+      onmouseover="this.style.transform='translateY(-2px)'"
+      onmouseout="this.style.transform='none'">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <span style="font-size:1.2rem">{{ domain.icon }}</span>
+        <span style="font-size:1.6rem;font-weight:800;color:{{ domain.color }}">{{ domain.count }}</span>
+      </div>
+      <div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:8px">{{ domain.label }}</div>
+      <div style="font-size:0.68rem;color:var(--muted)">new opportunities</div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start">
+
+  <div>
+    <div class="section-title">&#128293; Today's Matches</div>
+    {% if today_opps %}
+    <div style="display:flex;flex-direction:column;gap:8px">
+    {% for opp in today_opps %}
+    <div class="opp-card HIGH" id="opp-{{ opp.id }}">
+      <div class="opp-title">
+        <a href="{{ opp.source_url }}" target="_blank">{{ opp.title[:90] }}{% if opp.title|length > 90 %}...{% endif %}</a>
+      </div>
+      <div class="opp-meta">
+        <span class="tag cat-{{ opp.category }}">{{ opp.category }}</span>
+        <span class="tag geo-{{ opp.geography|lower }}">{{ opp.geography }}</span>
+        {% if opp.deadline %}<span class="opp-deadline">&#9201; {{ opp.deadline }}</span>{% endif %}
+        {% if opp.profile_match %}<span style="font-size:0.64rem;color:var(--accent);margin-left:auto">{{ "%.0f"|format(opp.profile_match*100) }}%</span>{% endif %}
+      </div>
+      <div class="opp-actions">
+        <button class="btn btn-primary btn-sm" onclick="feedback('{{ opp.id }}','watching','',this)">&#128065; Watch</button>
+        <button class="btn btn-ghost btn-sm" onclick="feedback('{{ opp.id }}','relevant','',this)">&#9889; Act</button>
+        <button class="btn btn-ghost btn-sm" onclick="feedback('{{ opp.id }}','not_relevant','not_now',this)">&#10005;</button>
+      </div>
+    </div>
+    {% endfor %}
+    </div>
+    <a href="/opportunities/" style="display:block;margin-top:10px;text-align:center;color:var(--muted);font-size:0.75rem;text-decoration:none;padding:7px;border:1px solid var(--border);border-radius:8px">View all {{ stats.new }} &#8594;</a>
+    {% else %}
+    <div class="empty" style="padding:36px 20px">
+      <div class="icon">&#10024;</div>
+      <p>All caught up!</p>
+      <p style="font-size:0.73rem;margin-top:5px;color:var(--muted)">New opportunities every morning.</p>
+    </div>
+    {% endif %}
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px">
+      <div style="text-align:center;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+        <div style="font-size:1.3rem;font-weight:800;color:var(--accent)">{{ stats.new }}</div>
+        <div style="font-size:0.64rem;color:var(--muted)">New</div>
+      </div>
+      <div style="text-align:center;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+        <div style="font-size:1.3rem;font-weight:800;color:var(--warn)">{{ stats.watching }}</div>
+        <div style="font-size:0.64rem;color:var(--muted)">Watching</div>
+      </div>
+      <div style="text-align:center;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+        <div style="font-size:1.3rem;font-weight:800;color:var(--success)">{{ stats.applied }}</div>
+        <div style="font-size:0.64rem;color:var(--muted)">Applied</div>
+      </div>
+      <div style="text-align:center;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px">
+        <div style="font-size:1.3rem;font-weight:800;color:var(--muted)">{{ stats.total }}</div>
+        <div style="font-size:0.64rem;color:var(--muted)">Total</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:13px">
+
+    {% if calendar_events %}
+    <div class="card" style="padding:13px">
+      <div class="section-title">&#128197; Upcoming</div>
+      <div style="display:flex;flex-direction:column">
+        {% for event in calendar_events %}
+        <div style="display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--border)">
+          <div style="text-align:center;min-width:38px;background:var(--surface2);border-radius:7px;padding:4px;flex-shrink:0">
+            {% if event.is_today %}
+            <div style="font-size:0.58rem;color:var(--danger);font-weight:700;text-transform:uppercase">Today</div>
+            {% elif event.is_tomorrow %}
+            <div style="font-size:0.58rem;color:var(--warn);font-weight:700;text-transform:uppercase">Tmrw</div>
+            {% else %}
+            <div style="font-size:0.62rem;color:var(--muted)">{{ event.date[8:10] }}/{{ event.date[5:7] }}</div>
+            {% endif %}
+            {% if event.time %}<div style="font-size:0.64rem;color:var(--text);font-weight:600">{{ event.time }}</div>{% endif %}
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:0.79rem;color:var(--text);font-weight:500;line-height:1.3">
+              {{ event.title[:36] }}{% if event.title|length > 36 %}...{% endif %}
+            </div>
+            {% if event.location %}
+            <div style="font-size:0.68rem;color:var(--muted);margin-top:1px">&#128205; {{ event.location[:26] }}</div>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="card" style="padding:13px">
+      <div class="section-title">&#9989; Tasks</div>
+      <div style="display:flex;gap:6px;margin-bottom:9px">
+        <input id="todoInput" type="text" placeholder="Add task..."
+          style="flex:1;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:5px 9px;border-radius:7px;font-size:0.79rem">
+        <button class="btn btn-primary btn-sm" onclick="addTodo()">+</button>
+      </div>
+      <div id="todoList" style="max-height:180px;overflow-y:auto">
+        {% if todos %}
+        {% for t in todos %}
+        <div class="todo-item" id="todo-{{ t.id }}">
+          <input type="checkbox" class="todo-check" {% if t.done %}checked{% endif %} onchange="toggleTodo({{ t.id }},this)">
+          <span class="todo-text {% if t.done %}done{% endif %}" id="todo-text-{{ t.id }}">
+            {% if t.pinned %}<span style="color:var(--warn)">&#128204; </span>{% endif %}{{ t.text }}
+          </span>
+          <button onclick="pinTodo({{ t.id }})" class="btn btn-xs btn-ghost" style="opacity:0.4;padding:1px 4px">&#128204;</button>
+          <button onclick="deleteTodo({{ t.id }})" class="btn btn-xs btn-ghost" style="opacity:0.4;padding:1px 4px;color:var(--danger)">&#10005;</button>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div id="todoEmpty" style="text-align:center;padding:12px;color:var(--muted);font-size:0.75rem">No tasks yet.</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card" style="padding:13px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div class="section-title" style="margin-bottom:0">&#127919; Goals</div>
+        <button onclick="document.getElementById('addGoalPanel').classList.toggle('hidden')" class="btn btn-ghost btn-sm">+ Add</button>
+      </div>
+      <div id="addGoalPanel" class="hidden" style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:10px;margin-bottom:10px">
+        <input id="goalTitle" placeholder="What do you want to achieve?"
+          style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px 9px;border-radius:6px;font-size:0.8rem;margin-bottom:7px">
+        <div style="display:flex;gap:6px">
+          <select id="goalHorizon" style="flex:1;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:5px;border-radius:6px;font-size:0.78rem">
+            <option value="short">&#9889; Short term (1-3 months)</option>
+            <option value="mid">&#127919; Mid term (3-12 months)</option>
+            <option value="long">&#127775; Long term (1-3 years)</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="addGoal()">Save</button>
+        </div>
+        <p style="font-size:0.69rem;color:var(--muted);margin-top:6px">&#128161; Adding goals updates your profile automatically</p>
+      </div>
+
+      {% set horizon_config = [
+        ('short', goals_short, 'var(--accent)', '&#9889; Short'),
+        ('mid',   goals_mid,   '#a78bfa',       '&#127919; Mid'),
+        ('long',  goals_long,  '#ff6b35',        '&#127775; Long')
+      ] %}
+
+      {% if goals_short or goals_mid or goals_long %}
+      <div style="max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:10px">
+        {% for horizon, goals, color, label in horizon_config %}
+        {% if goals %}
+        <div>
+          <div style="font-size:0.63rem;color:{{ color }};font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px">{{ label }}</div>
+          {% for g in goals %}
+          <div style="background:var(--surface2);border:1px solid var(--border);border-left:2px solid {{ color }};border-radius:8px;padding:9px 11px;margin-bottom:6px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+              <span style="font-size:0.81rem;font-weight:500;color:var(--text);flex:1;line-height:1.3">{{ g.title }}</span>
+              <div style="display:flex;gap:2px;margin-left:6px;flex-shrink:0">
+                <button onclick="completeGoal({{ g.id }})" class="btn btn-xs btn-ghost" style="color:var(--success);padding:1px 5px">&#10003;</button>
+                <button onclick="deleteGoal({{ g.id }})" class="btn btn-xs btn-ghost" style="color:var(--muted);padding:1px 5px">&#10005;</button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden">
+                <div id="bar-{{ g.id }}" style="height:100%;width:{{ g.progress }}%;background:{{ color }};border-radius:2px;transition:width 0.3s"></div>
+              </div>
+              <span id="pct-{{ g.id }}" style="font-size:0.67rem;color:var(--muted);min-width:24px;text-align:right">{{ g.progress }}%</span>
+            </div>
+            <input type="range" min="0" max="100" value="{{ g.progress }}"
+              oninput="updateProgress({{ g.id }}, this.value)"
+              style="width:100%;margin-top:4px;accent-color:{{ color }};cursor:pointer;height:2px">
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+      {% else %}
+      <div style="text-align:center;padding:16px;color:var(--muted)">
+        <div style="font-size:1.4rem;margin-bottom:6px">&#127919;</div>
+        <p style="font-size:0.78rem">No goals yet.</p>
+        <p style="font-size:0.7rem;margin-top:3px">Goals teach the system what matters to you.</p>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if deadlines %}
+    <div>
+      <div class="section-title">&#9201; Deadlines</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+      {% for opp in deadlines %}
+      <div class="card" style="padding:9px 12px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+          <a href="{{ opp.source_url }}" target="_blank" style="color:var(--text);text-decoration:none;font-size:0.78rem;line-height:1.3;flex:1">
+            {{ opp.title[:48] }}{% if opp.title|length > 48 %}...{% endif %}
+          </a>
+          <span style="color:var(--warn);font-size:0.72rem;white-space:nowrap;font-weight:600;flex-shrink:0">{{ opp.deadline }}</span>
+        </div>
+        <div style="margin-top:4px"><span class="tag cat-{{ opp.category }}">{{ opp.category }}</span></div>
+      </div>
+      {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function updateClock(){
+  const now=new Date(),h=now.getHours(),m=String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('liveClock').textContent=h+':'+m;
+  const icons=['&#127769;','&#127769;','&#127769;','&#127769;','&#127769;','&#127749;','&#127749;','&#9728;','&#9728;','&#9728;','&#9728;','&#9728;','&#9728;','&#9728;','&#9728;','&#9728;','&#9728;','&#127750;','&#127750;','&#127750;','&#127750;','&#127769;','&#127769;','&#127769;'];
+  const el=document.getElementById('clockIcon');if(el)el.innerHTML=icons[h];
+}
+setInterval(updateClock,1000);updateClock();
+
+async function addGoal(){
+  const title=document.getElementById('goalTitle').value.trim();
+  const horizon=document.getElementById('goalHorizon').value;
+  if(!title)return;
+  await fetch('/goals/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,horizon})});
+  showToast('Goal added &#129504;','var(--success)');
+  setTimeout(()=>location.reload(),700);
+}
+async function updateProgress(id,val){
+  document.getElementById('bar-'+id).style.width=val+'%';
+  document.getElementById('pct-'+id).textContent=val+'%';
+  await fetch('/goals/'+id+'/progress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({progress:parseInt(val)})});
+}
+async function completeGoal(id){
+  await fetch('/goals/'+id+'/progress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'done',progress:100})});
+  showToast('Goal completed! &#127881;','var(--success)');
+  setTimeout(()=>location.reload(),900);
+}
+async function deleteGoal(id){
+  await fetch('/goals/'+id,{method:'DELETE'});
+  setTimeout(()=>location.reload(),300);
+}
+async function addTodo(){
+  const inp=document.getElementById('todoInput');
+  const text=inp.value.trim();if(!text)return;inp.value='';
+  const r=await fetch('/todos/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,pinned:false})});
+  const t=await r.json();
+  const empty=document.getElementById('todoEmpty');if(empty)empty.remove();
+  const list=document.getElementById('todoList');
+  const div=document.createElement('div');div.className='todo-item';div.id='todo-'+t.id;
+  div.innerHTML=`<input type="checkbox" class="todo-check" onchange="toggleTodo(${t.id},this)">
+    <span class="todo-text" id="todo-text-${t.id}">${t.text}</span>
+    <button onclick="pinTodo(${t.id})" class="btn btn-xs btn-ghost" style="opacity:0.4;padding:1px 4px">&#128204;</button>
+    <button onclick="deleteTodo(${t.id})" class="btn btn-xs btn-ghost" style="opacity:0.4;padding:1px 4px;color:var(--danger)">&#10005;</button>`;
+  list.insertBefore(div,list.firstChild);showToast('Task added','var(--success)');
+}
+async function toggleTodo(id,cb){
+  await fetch('/todos/'+id+'/toggle',{method:'POST'});
+  const txt=document.getElementById('todo-text-'+id);
+  if(txt){if(cb.checked)txt.classList.add('done');else txt.classList.remove('done');}
+}
+async function deleteTodo(id){
+  await fetch('/todos/'+id,{method:'DELETE'});
+  const el=document.getElementById('todo-'+id);
+  if(el){el.style.opacity='0';setTimeout(()=>el.remove(),250);}
+}
+async function pinTodo(id){
+  await fetch('/todos/'+id+'/pin',{method:'POST'});
+  setTimeout(()=>location.reload(),300);
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const ti=document.getElementById('todoInput');
+  if(ti)ti.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTodo();}});
+  const gi=document.getElementById('goalTitle');
+  if(gi)gi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addGoal();}});
+});
+</script>
+{% endblock %}

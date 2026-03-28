@@ -1,0 +1,37 @@
+# Personal data — NEVER commit these
+data/profile.json
+data/token.json
+data/credentials.json
+data/decisions.md
+data/feedback_rules.json
+data/quotes.json
+data/.env
+
+# Database (contains personal opportunity data)
+db/
+
+# Logs
+data/*.log
+data/launchd*.log
+data/server.log
+data/app.log
+
+# Environment
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+.Python
+*.egg-info/
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

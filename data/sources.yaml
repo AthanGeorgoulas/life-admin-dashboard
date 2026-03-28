@@ -1,0 +1,545 @@
+sources:
+
+  # ── BENEFITS / ΕΠΙΔΟΤΗΣΗ (GR) ─────────────────────────────
+  - name: "ΔΥΠΑ Προγράμματα"
+    category: benefit
+    geography: GR
+    url: "https://www.dypa.gov.gr/programmata"
+    base_url: "https://www.dypa.gov.gr"
+    selector: "a"
+    priority: HIGH
+    claude_score: false
+
+  - name: "ΔΥΠΑ Νέα"
+    category: benefit
+    geography: GR
+    url: "https://www.dypa.gov.gr/nea"
+    base_url: "https://www.dypa.gov.gr"
+    selector: "a"
+    priority: MEDIUM
+    claude_score: false
+
+  - name: "ΟΠΕΚΑ Παροχές"
+    category: benefit
+    geography: GR
+    url: "https://www.opeka.gr/el/programmata"
+    base_url: "https://www.opeka.gr"
+    selector: "h3 a, a.title"
+    priority: MEDIUM
+    claude_score: false
+
+  - name: "gov.gr Επιδόματα"
+    category: benefit
+    geography: GR
+    url: "https://www.gov.gr/ipiresies/oikonomia-kai-forologhia"
+    base_url: "https://www.gov.gr"
+    selector: "a"
+    priority: MEDIUM
+    claude_score: false
+
+  - name: "Υπουργείο Εργασίας"
+    category: benefit
+    geography: GR
+    url: "https://ypergasias.gov.gr/category/nea/"
+    base_url: "https://ypergasias.gov.gr"
+    selector: "h2 a, h3 a"
+    priority: MEDIUM
+    claude_score: false
+
+  # ── GRANTS / ΧΡΗΜΑΤΟΔΟΤΗΣΗ (GR) ───────────────────────────
+  - name: "ΕΣΠΑ Ανακοινώσεις"
+    category: grant
+    geography: GR
+    url: "https://www.espa.gr/el/pages/staticNewsAll.aspx"
+    base_url: "https://www.espa.gr"
+    selector: "a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "ΔΑΠΕ Ψηφιακός Μετασχηματισμός"
+    category: grant
+    geography: GR
+    url: "https://dape.mindigital.gr/calls/"
+    base_url: "https://dape.mindigital.gr"
+    selector: "h2 a, h3 a, .entry-title a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "Elevate Greece"
+    category: grant
+    geography: GR
+    url: "https://elevategreece.gov.gr/news/"
+    base_url: "https://elevategreece.gov.gr"
+    selector: "h2 a, h3 a, article a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "ΓΓΕΤ Έρευνα"
+    category: grant
+    geography: GR
+    url: "https://gsrt.mindev.gov.gr/nea-anakoinoseis/"
+    base_url: "https://gsrt.mindev.gov.gr"
+    selector: "h2 a, h3 a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "Corallia Καινοτομία"
+    category: grant
+    geography: GR
+    url: "https://corallia.org/news/"
+    base_url: "https://corallia.org"
+    selector: "h2 a, h3 a, article a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "Startup Greece"
+    category: startup_program
+    geography: GR
+    url: "https://www.startupgreece.gov.gr/news"
+    base_url: "https://www.startupgreece.gov.gr"
+    selector: "h2 a, h3 a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "ΕΚΤ Ελληνικό Κέντρο Τεχνολογίας"
+    category: grant
+    geography: GR
+    url: "https://www.ekt.gr/el/news"
+    base_url: "https://www.ekt.gr"
+    selector: "h3 a, a.title"
+    priority: HIGH
+    claude_score: true
+
+  - name: "Ίδρυμα Ωνάση"
+    category: fellowship
+    geography: GR
+    url: "https://www.onassis.org/el/scholarships"
+    base_url: "https://www.onassis.org"
+    selector: "h2 a, h3 a, article a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "Ίδρυμα Νιάρχος"
+    category: grant
+    geography: GR
+    url: "https://www.snf.org/el/grants/"
+    base_url: "https://www.snf.org"
+    selector: "h2 a, h3 a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "Ίδρυμα Λάτση"
+    category: grant
+    geography: GR
+    url: "https://www.latsis-foundation.org/gr/content/προγράμματα"
+    base_url: "https://www.latsis-foundation.org"
+    selector: "h2 a, h3 a"
+    priority: MEDIUM
+    claude_score: true
+
+  - name: "Περιφέρεια Κεντρικής Μακεδονίας"
+    category: grant
+    geography: GR
+    url: "https://www.pkm.gov.gr/default.aspx?lang=el-GR&page=1"
+    base_url: "https://www.pkm.gov.gr"
+    selector: "a"
+    priority: MEDIUM
+    claude_score: false
+
+  - name: "ΕΛΙΔΕΚ"
+    category: grant
+    geography: GR
+    url: "https://www.elidek.gr/news/"
+    base_url: "https://www.elidek.gr"
+    selector: "h2 a, h3 a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "ΕΑΑ Αστρονομία Διάστημα"
+    category: learning
+    geography: GR
+    url: "https://www.astro.noa.gr/el/news/"
+    base_url: "https://www.astro.noa.gr"
+    selector: "h2 a, h3 a"
+    priority: MEDIUM
+    claude_score: false
+
+  # ── JOBS (GR) ──────────────────────────────────────────────
+  - name: "Kariera.gr IT"
+    category: job
+    geography: GR
+    url: "https://www.kariera.gr/en/jobs?q=engineer&l=Thessaloniki"
+    base_url: "https://www.kariera.gr"
+    selector: "a"
+    priority: MEDIUM
+    claude_score: false
+
+  - name: "Skywalker.gr Tech"
+    category: job
+    geography: GR
+    url: "https://www.skywalker.gr/jobs/it-telecommunications"
+    base_url: "https://www.skywalker.gr"
+    selector: "h2 a, h3 a, a.job-title"
+    priority: MEDIUM
+    claude_score: false
+
+  - name: "Vodafone GR Careers"
+    category: job
+    geography: GR
+    url: "https://careers.vodafone.gr/en"
+    base_url: "https://careers.vodafone.gr"
+    selector: "a"
+    priority: HIGH
+    claude_score: false
+
+  - name: "Cosmote Careers"
+    category: job
+    geography: GR
+    url: "https://www.cosmote.gr/fixed/gr/footer/career.html"
+    base_url: "https://www.cosmote.gr"
+    selector: "a"
+    priority: HIGH
+    claude_score: false
+
+  - name: "OTE Careers"
+    category: job
+    geography: GR
+    url: "https://careers.ote.gr/"
+    base_url: "https://careers.ote.gr"
+    selector: "a"
+    priority: HIGH
+    claude_score: false
+
+  - name: "Space Hellas Careers"
+    category: job
+    geography: GR
+    url: "https://www.spacehellas.gr/careers/"
+    base_url: "https://www.spacehellas.gr"
+    selector: "a"
+    priority: HIGH
+    claude_score: false
+
+  - name: "Intrasoft Careers"
+    category: job
+    geography: GR
+    url: "https://www.intrasoft-intl.com/careers"
+    base_url: "https://www.intrasoft-intl.com"
+    selector: "a"
+    priority: MEDIUM
+    claude_score: false
+
+  # ── JOBS (EU) ──────────────────────────────────────────────
+  - name: "EURES EU Jobs"
+    category: job
+    geography: EU
+    url: "https://eures.ec.europa.eu/jobs-and-learning/find-jobs_en"
+    base_url: "https://eures.ec.europa.eu"
+    selector: "a"
+    priority: MEDIUM
+    claude_score: false
+
+  - name: "EU Institutions Jobs"
+    category: job
+    geography: EU
+    url: "https://epso.europa.eu/en/job-opportunities/open-competitions"
+    base_url: "https://epso.europa.eu"
+    selector: "a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "NATO Careers"
+    category: job
+    geography: EU
+    url: "https://nato.int/cps/en/natohq/87747.htm"
+    base_url: "https://nato.int"
+    selector: "a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "CERN Jobs"
+    category: job
+    geography: EU
+    url: "https://careers.cern/search/#en/sites/CX_1001/requisitions"
+    base_url: "https://careers.cern"
+    selector: "a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "ESA Careers"
+    category: job
+    geography: EU
+    url: "https://jobs.esa.int/"
+    base_url: "https://jobs.esa.int"
+    selector: "a"
+    priority: HIGH
+    claude_score: true
+
+  # ── JOBS (TR) ──────────────────────────────────────────────
+  - name: "LinkedIn Turkey Tech"
+    category: job
+    geography: TR
+    city: Istanbul
+    url: "https://www.linkedin.com/jobs/search/?keywords=telecom+engineer&location=Turkey"
+    base_url: "https://www.linkedin.com"
+    selector: "a"
+    priority: MEDIUM
+    claude_score: false
+
+  - name: "Kariyer.net IT"
+    category: job
+    geography: TR
+    city: Istanbul
+    url: "https://www.kariyer.net/is-ilanlari/bilgi-teknolojileri"
+    base_url: "https://www.kariyer.net"
+    selector: "a"
+    priority: MEDIUM
+    claude_score: false
+
+  - name: "Turkcell Careers"
+    category: job
+    geography: TR
+    city: Istanbul
+    url: "https://www.turkcell.com.tr/en/about-turkcell/career"
+    base_url: "https://www.turkcell.com.tr"
+    selector: "a"
+    priority: HIGH
+    claude_score: false
+
+  # ── JOBS (REMOTE) ──────────────────────────────────────────
+  - name: "Remote.co Engineering"
+    category: job
+    geography: REMOTE
+    url: "https://remote.co/remote-jobs/developer/"
+    base_url: "https://remote.co"
+    selector: "h2 a, .job_title a"
+    priority: MEDIUM
+    claude_score: false
+
+  - name: "We Work Remotely Tech"
+    category: job
+    geography: REMOTE
+    url: "https://weworkremotely.com/categories/remote-programming-jobs"
+    base_url: "https://weworkremotely.com"
+    selector: "a"
+    priority: MEDIUM
+    claude_score: false
+
+  # ── FELLOWSHIPS (EU) ──────────────────────────────────────
+  - name: "Euraxess Research Jobs"
+    category: fellowship
+    geography: EU
+    url: "https://euraxess.ec.europa.eu/jobs/search"
+    base_url: "https://euraxess.ec.europa.eu"
+    selector: "a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "Marie Curie Actions"
+    category: fellowship
+    geography: EU
+    url: "https://marie-sklodowska-curie-actions.ec.europa.eu/calls_en"
+    base_url: "https://marie-sklodowska-curie-actions.ec.europa.eu"
+    selector: "h3 a, article a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "DAAD Germany Scholarships"
+    category: fellowship
+    geography: EU
+    url: "https://www.daad.de/en/study-and-research-in-germany/scholarships/"
+    base_url: "https://www.daad.de"
+    selector: "h3 a, article a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "Campus France"
+    category: fellowship
+    geography: EU
+    url: "https://www.campusfrance.org/en/scholarships-and-fundings"
+    base_url: "https://www.campusfrance.org"
+    selector: "h3 a, a.title"
+    priority: HIGH
+    claude_score: true
+
+  - name: "Fulbright Greece"
+    category: fellowship
+    geography: EU
+    url: "https://www.fulbright.gr/en/grants-fellowships/"
+    base_url: "https://www.fulbright.gr"
+    selector: "h2 a, h3 a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "EMBL Fellowships"
+    category: fellowship
+    geography: EU
+    url: "https://www.embl.org/about/info/postdoctoral-programme/"
+    base_url: "https://www.embl.org"
+    selector: "a"
+    priority: HIGH
+    claude_score: true
+
+  # ── FELLOWSHIPS (TR) ──────────────────────────────────────
+  - name: "Türkiye Scholarships"
+    category: fellowship
+    geography: TR
+    city: Istanbul
+    url: "https://www.turkiyeburslari.gov.tr/en"
+    base_url: "https://www.turkiyeburslari.gov.tr"
+    selector: "h2 a, h3 a, article a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "YTB Programs"
+    category: fellowship
+    geography: TR
+    city: Istanbul
+    url: "https://ytb.gov.tr/en/programs"
+    base_url: "https://ytb.gov.tr"
+    selector: "h2 a, h3 a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "TÜBİTAK Fellowships"
+    category: fellowship
+    geography: TR
+    city: Istanbul
+    url: "https://www.tubitak.gov.tr/en/scholarships"
+    base_url: "https://www.tubitak.gov.tr"
+    selector: "h3 a, a"
+    priority: HIGH
+    claude_score: true
+
+  # ── MOBILITY / ERASMUS ────────────────────────────────────
+  - name: "Erasmus Plus Opportunities"
+    category: mobility
+    geography: EU
+    url: "https://erasmus-plus.ec.europa.eu/opportunities"
+    base_url: "https://erasmus-plus.ec.europa.eu"
+    selector: "h3 a, article a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "Erasmus Plus Greece"
+    category: mobility
+    geography: GR
+    url: "https://www.erasmusplus.gr/news/"
+    base_url: "https://www.erasmusplus.gr"
+    selector: "h2 a, h3 a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "European Youth Portal"
+    category: mobility
+    geography: EU
+    url: "https://youth.europa.eu/solidarity_en"
+    base_url: "https://youth.europa.eu"
+    selector: "h3 a, article a"
+    priority: MEDIUM
+    claude_score: true
+
+  - name: "Council of Europe Fellowships"
+    category: mobility
+    geography: EU
+    url: "https://www.coe.int/en/web/about-us/jobs"
+    base_url: "https://www.coe.int"
+    selector: "a"
+    priority: HIGH
+    claude_score: true
+
+  # ── STARTUP PROGRAMS ──────────────────────────────────────
+  - name: "EIC Accelerator"
+    category: startup_program
+    geography: EU
+    url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en"
+    base_url: "https://eic.ec.europa.eu"
+    selector: "h3 a, article a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "EIT Programs"
+    category: startup_program
+    geography: EU
+    url: "https://eit.europa.eu/our-activities/opportunities"
+    base_url: "https://eit.europa.eu"
+    selector: "h3 a, article a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "Horizon Europe EIC"
+    category: grant
+    geography: EU
+    url: "https://eic.ec.europa.eu/eic-funding-opportunities_en"
+    base_url: "https://eic.ec.europa.eu"
+    selector: "h3 a, article a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "KOSGEB Turkey SME"
+    category: startup_program
+    geography: TR
+    city: Istanbul
+    url: "https://www.kosgeb.gov.tr/site/tr/genel/destekler"
+    base_url: "https://www.kosgeb.gov.tr"
+    selector: "a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "Y Combinator"
+    category: startup_program
+    geography: REMOTE
+    url: "https://www.ycombinator.com/blog"
+    base_url: "https://www.ycombinator.com"
+    selector: "a"
+    priority: HIGH
+    claude_score: true
+
+  - name: "Techstars Programs"
+    category: startup_program
+    geography: REMOTE
+    url: "https://www.techstars.com/accelerators"
+    base_url: "https://www.techstars.com"
+    selector: "h3 a, article a"
+    priority: HIGH
+    claude_score: true
+
+  # ── RSS FEEDS ─────────────────────────────────────────────
+  - name: "RSS: ΕΣΠΑ"
+    category: grant
+    geography: GR
+    url: "https://www.espa.gr/rss/rss.aspx"
+    base_url: "https://www.espa.gr"
+    selector: "a"
+    type: rss
+    priority: HIGH
+    claude_score: true
+
+  - name: "RSS: Elevate Greece"
+    category: startup_program
+    geography: GR
+    url: "https://elevategreece.gov.gr/feed/"
+    base_url: "https://elevategreece.gov.gr"
+    selector: "a"
+    type: rss
+    priority: HIGH
+    claude_score: true
+
+  - name: "RSS: Erasmus Plus GR"
+    category: mobility
+    geography: GR
+    url: "https://www.erasmusplus.gr/feed/"
+    base_url: "https://www.erasmusplus.gr"
+    selector: "a"
+    type: rss
+    priority: HIGH
+    claude_score: true
+
+  - name: "RSS: ΕΛΙΔΕΚ"
+    category: grant
+    geography: GR
+    url: "https://www.elidek.gr/feed/"
+    base_url: "https://www.elidek.gr"
+    selector: "a"
+    type: rss
+    priority: HIGH
+    claude_score: true

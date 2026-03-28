@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Life Admin{% endblock %}</title>
+<style>
+:root{--bg:#0f1117;--surface:#1a1d27;--surface2:#22263a;--accent:#6c63ff;--accent2:#00d4aa;--danger:#ff4757;--warn:#ffa502;--success:#2ed573;--text:#e8eaf0;--muted:#7a7f9a;--border:#2e3248;--radius:12px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;}
+.sidebar{width:230px;background:var(--surface);border-right:1px solid var(--border);padding:0;display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:10;overflow-y:auto;}
+.sidebar-logo{padding:16px 20px;font-size:1rem;font-weight:800;color:var(--accent);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+.sidebar-logo span{color:var(--text);font-weight:500;}
+.nav-section{padding:14px 20px 4px;font-size:0.63rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 20px;color:var(--muted);text-decoration:none;font-size:0.84rem;transition:all 0.12s;}
+.nav-item:hover{color:var(--text);background:rgba(255,255,255,0.04);}
+.nav-item.active{color:var(--text);background:var(--surface2);border-left:2px solid var(--accent);padding-left:18px;}
+.nav-icon{font-size:0.88rem;width:18px;text-align:center;flex-shrink:0;}
+.nav-badge{margin-left:auto;border-radius:10px;padding:1px 7px;font-size:0.63rem;font-weight:700;background:#2a1500;color:var(--warn);}
+.nav-divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
+.main{margin-left:230px;flex:1;min-height:100vh;display:flex;flex-direction:column;}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 28px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;}
+.topbar h1{font-size:0.96rem;font-weight:600;}
+.topbar .meta{color:var(--muted);font-size:0.76rem;margin-left:auto;}
+.content{padding:22px 28px;flex:1;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.grid-home{display:grid;grid-template-columns:1fr 330px;gap:20px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;}
+.stat .num{font-size:2rem;font-weight:800;line-height:1;}
+.stat .label{font-size:0.7rem;color:var(--muted);margin-top:5px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;}
+.section-title{font-size:0.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:11px;}
+.tag{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-size:0.66rem;color:var(--muted);}
+.tag.geo-gr{background:#152015;border-color:#2ed573;color:#2ed573;}
+.tag.geo-tr{background:#201515;border-color:#ff6b81;color:#ff9aa2;}
+.tag.geo-eu{background:#151520;border-color:#6c63ff;color:#a78bfa;}
+.tag.geo-remote{background:#102020;border-color:#00d4aa;color:#00d4aa;}
+.tag.cat-grant{background:#201800;border-color:#ffa502;color:#ffa502;}
+.tag.cat-job{background:#001520;border-color:#0094d4;color:#48b8e8;}
+.tag.cat-fellowship{background:#1e0a20;border-color:#c070d0;color:#d898e8;}
+.tag.cat-mobility{background:#052015;border-color:#00c878;color:#00e890;}
+.tag.cat-startup_program{background:#200800;border-color:#ff6b35;color:#ff8c5a;}
+.tag.cat-benefit{background:#181800;border-color:#c8c800;color:#e8e840;}
+.tag.cat-learning{background:#001818;border-color:#00b4c8;color:#30d4e8;}
+.tag.cat-internship{background:#180018;border-color:#b030b0;color:#d060d0;}
+.btn{padding:6px 13px;border-radius:8px;border:none;cursor:pointer;font-size:0.81rem;font-weight:500;transition:all 0.15s;text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
+.btn-primary{background:var(--accent);color:white;}.btn-primary:hover{background:#5a52e0;}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted);}.btn-ghost:hover{border-color:var(--accent);color:var(--text);}
+.btn-sm{padding:4px 9px;font-size:0.73rem;}.btn-xs{padding:2px 7px;font-size:0.67rem;}
+.opp-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;display:flex;flex-direction:column;gap:7px;transition:border-color 0.15s;}
+.opp-card:hover{border-color:rgba(108,99,255,0.5);}
+.opp-card.HIGH{border-left:2px solid var(--danger);}
+.opp-card.MEDIUM{border-left:2px solid var(--warn);}
+.opp-title a{color:var(--text);text-decoration:none;font-size:0.87rem;font-weight:500;line-height:1.4;}
+.opp-title a:hover{color:var(--accent);}
+.opp-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.opp-source{font-size:0.67rem;color:var(--muted);}
+.opp-deadline{font-size:0.67rem;color:var(--warn);font-weight:600;}
+.opp-actions{display:flex;gap:5px;}
+.empty{text-align:center;padding:50px 24px;color:var(--muted);}
+.empty .icon{font-size:2.5rem;margin-bottom:12px;opacity:0.5;}
+.todo-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);}
+.todo-item:last-child{border-bottom:none;}
+.todo-check{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--border);background:transparent;cursor:pointer;flex-shrink:0;accent-color:var(--accent);}
+.todo-text{flex:1;font-size:0.83rem;line-height:1.4;}
+.todo-text.done{text-decoration:line-through;color:var(--muted);}
+#toast{position:fixed;bottom:20px;right:20px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:0.82rem;opacity:0;transition:opacity 0.25s;z-index:999;pointer-events:none;}
+#toast.show{opacity:1;}
+select,input{outline:none;font-family:inherit;}
+select:focus,input:focus{border-color:var(--accent)!important;}
+</style>
+</head>
+<body>
+<nav class="sidebar">
+  <div class="sidebar-logo">&#9889; <span>Life Admin</span></div>
+  <div class="nav-section">Overview</div>
+  <a href="/" class="nav-item {{ 'active' if active_page=='home' else '' }}">
+    <span class="nav-icon">&#127968;</span> Home
+  </a>
+  <hr class="nav-divider">
+  <div class="nav-section">Professional</div>
+  <a href="/opportunities/?category=job" class="nav-item {{ 'active' if active_page=='jobs' else '' }}">
+    <span class="nav-icon">&#128188;</span> Jobs
+    {% if cat_new is defined and cat_new.get('job',0) > 0 %}<span class="nav-badge">{{ cat_new.job }}</span>{% endif %}
+  </a>
+  <a href="/opportunities/?category=internship" class="nav-item">
+    <span class="nav-icon">&#127891;</span> Internships
+    {% if cat_new is defined and cat_new.get('internship',0) > 0 %}<span class="nav-badge">{{ cat_new.internship }}</span>{% endif %}
+  </a>
+  <a href="/opportunities/?category=fellowship" class="nav-item">
+    <span class="nav-icon">&#127942;</span> Fellowships
+    {% if cat_new is defined and cat_new.get('fellowship',0) > 0 %}<span class="nav-badge">{{ cat_new.fellowship }}</span>{% endif %}
+  </a>
+  <hr class="nav-divider">
+  <div class="nav-section">Programs — Greece &#127468;&#127479;</div>
+  <a href="/opportunities/?category=grant&geography=GR" class="nav-item">
+    <span class="nav-icon">&#128181;</span> Grants GR
+    {% if cat_new is defined and cat_new.get('grant',0) > 0 %}<span class="nav-badge">{{ cat_new.grant }}</span>{% endif %}
+  </a>
+  <a href="/opportunities/?category=benefit&geography=GR" class="nav-item">
+    <span class="nav-icon">&#129960;</span> Benefits GR
+    {% if cat_new is defined and cat_new.get('benefit',0) > 0 %}<span class="nav-badge">{{ cat_new.benefit }}</span>{% endif %}
+  </a>
+  <a href="/opportunities/?category=startup_program&geography=GR" class="nav-item">
+    <span class="nav-icon">&#128640;</span> Startups GR
+    {% if cat_new is defined and cat_new.get('startup_program',0) > 0 %}<span class="nav-badge">{{ cat_new.startup_program }}</span>{% endif %}
+  </a>
+  <hr class="nav-divider">
+  <hr class="nav-divider">
+  <div class="nav-section">Programs — Turkey &#127481;&#127479;</div>
+  <a href="/opportunities/?geography=TR" class="nav-item">
+    <span class="nav-icon">&#127481;&#127479;</span> All Turkey
+    {% if cat_new is defined %}<span class="nav-badge">{{ cat_new.get("fellowship",0) }}</span>{% endif %}
+  </a>
+  <hr class="nav-divider">
+  <div class="nav-section">Programs — EU &#127466;&#127482;</div>
+  <a href="/opportunities/?category=grant&geography=EU" class="nav-item">
+    <span class="nav-icon">&#127466;&#127482;</span> Grants EU
+  </a>
+  <a href="/opportunities/?category=mobility" class="nav-item">
+    <span class="nav-icon">&#9992;</span> Mobility / Erasmus
+    {% if cat_new is defined and cat_new.get('mobility',0) > 0 %}<span class="nav-badge">{{ cat_new.mobility }}</span>{% endif %}
+  </a>
+  <a href="/opportunities/?category=startup_program&geography=EU" class="nav-item">
+    <span class="nav-icon">&#127760;</span> Startups EU
+  </a>
+  <hr class="nav-divider">
+  <div class="nav-section">Pipeline</div>
+  <a href="/opportunities/?status=action_needed" class="nav-item">
+    <span class="nav-icon">&#9889;</span> Action Needed
+  </a>
+  <a href="/opportunities/?status=watching" class="nav-item">
+    <span class="nav-icon">&#128065;</span> Watchlist
+  </a>
+  <a href="/opportunities/?status=applied" class="nav-item">
+    <span class="nav-icon">&#10003;</span> Applied
+  </a>
+  <a href="/opportunities/?status=all" class="nav-item">
+    <span class="nav-icon">&#128203;</span> All
+  </a>
+</nav>
+<div class="main">
+  <div class="topbar">
+    <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+    <div class="meta">{{ today if today else "" }}</div>
+  </div>
+  <div class="content">{% block content %}{% endblock %}</div>
+</div>
+<div id="toast"></div>
+<script>
+function showToast(msg,color){const t=document.getElementById("toast");t.textContent=msg;t.style.borderColor=color||"var(--accent)";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+async function feedback(oppId,action,reason,btn){
+  if(btn){btn.disabled=true;btn.textContent="...";}
+  try{
+    await fetch("/feedback/",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({opportunity_id:oppId,action:action,reason:reason||""})});
+    const card=document.getElementById("opp-"+oppId);
+    if(card){card.style.transition="opacity 0.3s";card.style.opacity="0.2";card.style.pointerEvents="none";}
+    const msgs={watching:"Saved to Watchlist",ignored:"Ignored",applied:"Marked Applied",relevant:"Action Needed",not_relevant:"Skipped"};
+    showToast(msgs[action]||"Saved",action==="not_relevant"||action==="ignored"?"var(--muted)":"var(--accent)");
+  }catch(e){showToast("Error","var(--danger)");}
+}
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
